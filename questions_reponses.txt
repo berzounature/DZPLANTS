@@ -12,5 +12,5 @@ reponse: Utilisez le bouton « Me contacter / Poser une question » depuis la pa
 date: 2026-12-23
 auteur: Berzou
 question: D'où proviennent les statuts et la taxonomie ?
-reponse: La base croise la check-list Algeria d'iNaturalist, les observations iNaturalist et le référentiel POWO (avec découpage en sous-secteurs QSM).
+reponse: La base croise la check-list Algeria d'iNaturalist, les observations iNaturalist et le référentiel POWO.
 ---
