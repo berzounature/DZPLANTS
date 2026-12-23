@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poser une question — DZPLANTS</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Arial, sans-serif;
+      background: #f6f8fa;
+      color: #1f2328;
+      margin: 0;
+      padding: 24px;
+    }
+    .box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #d0d7de;
+      border-radius: 10px;
+      padding: 24px;
+    }
+    h1 { margin: 12px 0 12px; font-size: 20px; color: #1b6b3a; }
+    label { display: block; margin-top: 12px; font-weight: 600; font-size: 13px; }
+    input, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 4px;
+      padding: 10px;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      font: inherit;
+    }
+    button {
+      margin-top: 16px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: #1b6b3a;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #15552e; }
+    .status { margin-top: 12px; font-size: 13px; }
+    .hint { margin-top: 16px; font-size: 12px; color: #57606a; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <a href="./index.html" style="color:#1b6b3a;text-decoration:none;font-weight:600;">&larr; Retour à l'accueil</a>
+    <h1>Poser une question</h1>
+
+    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+      <!-- Remplacez VOTRE_CLE_WEB3FORMS par la clé reçue pour berzounature@gmail.com -->
+      <input type="hidden" name="access_key" value="e2e90c5c-d437-4d05-bfc9-314be7520952" />
+      <input type="hidden" name="subject" value="Question — DZPLANTS" />
+      <!-- Anti-bot simple (laisser vide) -->
+      <input type="checkbox" name="botcheck" style="display:none" />
+
+      <label for="name">Nom ou pseudo (optionnel)</label>
+      <input id="name" name="name" type="text" placeholder="Ex. : Karim / Berzou" />
+
+      <label for="email">Votre e-mail (optionnel, si vous souhaitez une réponse privée)</label>
+      <input id="email" name="email" type="email" placeholder="nom@exemple.org" />
+
+      <label for="message">Question ou signalement</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+
+      <button type="submit">Envoyer</button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+
+    <p class="hint">Si vous avez ouvert cette page dans un nouvel onglet, vous pouvez simplement fermer l'onglet pour revenir au site.</p>
+  </div>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const statusEl = document.getElementById('status');
+    const keyInput = form.querySelector('input[name="access_key"]');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!keyInput.value || keyInput.value === 'VOTRE_CLE_WEB3FORMS') {
+        statusEl.textContent = "Formulaire non encore activé : ajoutez votre clé Web3Forms avant de publier.";
+        return;
+      }
+      statusEl.textContent = 'Envoi en cours...';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        const data = await res.json();
+        if (data.success) {
+          statusEl.textContent = 'Merci, votre message a bien été envoyé.';
+          form.reset();
+        } else {
+          statusEl.textContent = data.message || "Erreur lors de l'envoi. Réessayez plus tard.";
+        }
+      } catch (err) {
+        statusEl.textContent = "Erreur réseau lors de l'envoi. Réessayez plus tard.";
+      }
+    });
+  </script>
+</body>
+</html>
