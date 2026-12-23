@@ -1,0 +1,16 @@
+---
+date: 2026-12-23
+auteur: Berzou
+question: Quelle est la différence entre les deux variantes du catalogue ?
+reponse: La variante principale exclut les observations marquées casual (plantes cultivées, captives ou incomplètes), tandis que la variante étendue les inclut.
+---
+date: 2026-12-23
+auteur: Berzou
+question: Comment signaler une erreur ou poser une question ?
+reponse: Utilisez le bouton « Me contacter / Poser une question » depuis la page d'accueil. Les questions d'intérêt général sont ajoutées ici avec leur réponse.
+---
+date: 2026-12-23
+auteur: Berzou
+question: D'où proviennent les statuts et la taxonomie ?
+reponse: La base croise la check-list Algeria d'iNaturalist, les observations iNaturalist et le référentiel POWO (avec découpage en sous-secteurs QSM).
+---

@@ -44,6 +44,11 @@
       font-weight: 600;
     }
     .back-link:hover { text-decoration: underline; }
+    .qa-status {
+      margin: 0 0 14px 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
     details {
       border: 1px solid var(--accent-border);
       border-radius: 8px;
@@ -55,6 +60,11 @@
       font-weight: 600;
       color: var(--accent);
       cursor: pointer;
+    }
+    .qa-meta {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
     }
     details p { margin: 10px 0 0 0; }
   </style>
@@ -69,16 +79,87 @@
     </header>
 
     <section class="card">
-      <details open>
-        <summary>Quelle est la différence entre les deux variantes du catalogue ?</summary>
-        <p>La variante principale exclut les observations marquées <em>casual</em> (plantes cultivées, captives ou incomplètes), tandis que la variante étendue les inclut.</p>
-      </details>
+      <p id="qa-status" class="qa-status">Chargement des questions / réponses depuis questions_reponses.txt...</p>
+      <div id="qa-list">
+        <details open>
+          <summary>Quelle est la différence entre les deux variantes du catalogue ?</summary>
+          <p>La variante principale exclut les observations marquées <em>casual</em> (plantes cultivées, captives ou incomplètes), tandis que la variante étendue les inclut.</p>
+        </details>
 
-      <details>
-        <summary>Comment signaler une erreur ou poser une question ?</summary>
-        <p>Utilisez le bouton « Me contacter / Poser une question » depuis la page d'accueil. Les questions d'intérêt général sont ajoutées ici avec leur réponse.</p>
-      </details>
+        <details>
+          <summary>Comment signaler une erreur ou poser une question ?</summary>
+          <p>Utilisez le bouton « Me contacter / Poser une question » depuis la page d'accueil. Les questions d'intérêt général sont ajoutées ici avec leur réponse.</p>
+        </details>
+      </div>
     </section>
   </div>
+
+  <script>
+    (async function () {
+      const statusEl = document.getElementById('qa-status');
+      const listEl = document.getElementById('qa-list');
+      const url = './questions_reponses.txt?t=' + Date.now();
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function parseTxt(raw) {
+        return raw
+          .split(/^-{3,}\s*$/m)
+          .map(b => b.trim())
+          .filter(Boolean)
+          .map(block => {
+            const getField = (name) => {
+              const re = new RegExp('^' + name + '\\s*:\\s*([\\s\\S]*?)(?=^(?:date|auteur|question|reponse)\\s*:|$)', 'mi');
+              const m = block.match(re);
+              return m ? m[1].trim() : '';
+            };
+            return {
+              date: getField('date'),
+              auteur: getField('auteur'),
+              question: getField('question'),
+              reponse: getField('reponse')
+            };
+          })
+          .filter(item => item.question || item.reponse);
+      }
+
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        const items = parseTxt(text);
+
+        if (!items.length) {
+          statusEl.textContent = 'Fichier questions_reponses.txt vide — affichage des entrées par défaut.';
+          return;
+        }
+
+        listEl.innerHTML = items.map((item, idx) => {
+          const metaParts = [item.date, item.auteur].filter(Boolean);
+          const metaHtml = metaParts.length
+            ? '<div class="qa-meta">' + escapeHtml(metaParts.join(' — ')) + '</div>'
+            : '';
+          const answerHtml = escapeHtml(item.reponse).replace(/\n/g, '<br>');
+          return (
+            '<details' + (idx === 0 ? ' open' : '') + '>' +
+              '<summary>' + escapeHtml(item.question || 'Question') + '</summary>' +
+              metaHtml +
+              '<p>' + answerHtml + '</p>' +
+            '</details>'
+          );
+        }).join('');
+
+        statusEl.textContent = items.length + ' question(s) / réponse(s) chargée(s) depuis questions_reponses.txt.';
+      } catch (err) {
+        statusEl.textContent = 'Chargement automatique indisponible (' + err.message + ') — affichage des entrées par défaut.';
+      }
+    })();
+  </script>
 </body>
 </html>
