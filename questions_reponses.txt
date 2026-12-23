@@ -3,7 +3,7 @@
 date: 2026-12-23
 auteur: Berzou
 question: Quelle est la différence entre les deux variantes du catalogue ?
-reponse: La variante principale exclut les observations marquées casual (plantes cultivées, captives ou incomplètes), tandis que la variante étendue les inclut.
+reponse: La variante principale exclut les observations marquées casual (plantes cultivées, ou captives), tandis que la variante étendue les inclut. L'export iNaturalist est fait à partir du projet Toutes-les-plantes-d-Algerie ce qui permet d'ignorer les casual "invalides" et de conserver les casual "captives"
 ---
 date: 2026-12-23
 auteur: Berzou
