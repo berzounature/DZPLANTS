@@ -110,12 +110,15 @@
 
       function parseTxt(raw) {
         return raw
-          .split(/^-{3,}\s*$/m)
+          .replace(/^\uFEFF/, '')
+          .replace(/\r\n/g, '\n')
+          .replace(/\r/g, '\n')
+          .split(/^-{3,}[ \t]*$/m)
           .map(b => b.trim())
           .filter(Boolean)
           .map(block => {
             const getField = (name) => {
-              const re = new RegExp('^' + name + '\\s*:\\s*([\\s\\S]*?)(?=^(?:date|auteur|question|reponse)\\s*:|$)', 'mi');
+              const re = new RegExp('^' + name + '[ \\t]*:[ \\t]*([\\s\\S]*?)(?=^(?:date|auteur|question|reponse)[ \\t]*:|$)', 'mi');
               const m = block.match(re);
               return m ? m[1].trim() : '';
             };
