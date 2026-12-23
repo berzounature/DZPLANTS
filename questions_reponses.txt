@@ -15,3 +15,8 @@ auteur: Berzou
 question: D'où proviennent les statuts et la taxonomie ?
 reponse: La base croise la check-list Algeria d'iNaturalist, les observations iNaturalist et le référentiel POWO.
 ---
+date: 2026-12-23
+auteur: Berzou
+question: Comment ajouter un genre à la liste des Distributions par secteurs QSM ?
+reponse: il faut d'abord ajouter le genre à la checklist Algeria et me faire une demande ici je l'ajouterai à la liste des tableaux de distribution à générer. Il sera ignoré s'il n'y a aucune observation.
+---
