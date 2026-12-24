@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checklist Plantes Vasculaires — Wilaya : DZA.055 - El M&#x27;Ghair</title>
+  <style>
+    :root { --bg:#f6f8fa; --surface:#ffffff; --border:#d0d7de; --text:#1f2328; --muted:#57606a; --accent:#1b6b3a; --accent-soft:#eef7f1; --header-bg:#eef2f6; --hover-bg:#f3f8f5; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+    .top-bar {
+      flex: 0 0 auto;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      margin: 0;
+    }
+    h1 { margin:0 0 8px 0; font-size:19px; }
+    .meta-dates { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px; font-size:12px; }
+    .meta-pill { background:#f0f4f8; border:1px solid var(--border); border-radius:6px; padding:4px 10px; color:var(--text); }
+    .meta-pill-lieu { background:#eef7f1; border-color:#81c784; color:#1b5e20; }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; }
+    .control-group { display:flex; flex-direction:column; gap:4px; }
+    .control-group label { font-size:11px; font-weight:600; color:var(--muted); }
+    input[type="text"], select { height:34px; padding:0 10px; border:1px solid var(--border); border-radius:6px; background:#fff; color:var(--text); font-size:13px; min-width:185px; }
+    .display-options { margin-top:10px; padding-top:8px; border-top:1px dashed var(--border); display:flex; flex-wrap:wrap; gap:22px; align-items:center; font-size:12px; }
+    .toggle-label { display:inline-flex; align-items:center; gap:7px; cursor:pointer; font-weight:600; }
+    .btn-reset { height:34px; padding:0 14px; border:1px solid var(--border); border-radius:6px; background:var(--header-bg); font-weight:600; cursor:pointer; }
+    .status-bar { margin-top:10px; padding-top:8px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted); }
+    .badge-count { background:var(--accent-soft); color:var(--accent); font-weight:700; padding:3px 9px; border-radius:999px; }
+    a.badge-qsm { display:inline-block; padding:2px 9px; border-radius:10px; font-size:0.78rem; font-weight:600; color:#0d47a1; background:#a5d6a7; border:1px solid #66bb6a; text-decoration:none; }
+    .table-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      background: var(--surface);
+      overflow: auto;
+    }
+    .table-wrap::-webkit-scrollbar { height: 12px; width: 12px; }
+    .table-wrap::-webkit-scrollbar-track { background: #eef2f6; }
+    .table-wrap::-webkit-scrollbar-thumb { background: #9fb0c2; border-radius: 6px; }
+    .table-wrap::-webkit-scrollbar-thumb:hover { background: #6e7781; }
+    table {
+      width: max-content;
+      min-width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      white-space: nowrap;
+    }
+    thead tr.group-row th { position:sticky; top:0; z-index:3; text-align:center; font-size:12px; font-weight:700; padding:7px 10px; border-bottom:1px solid var(--border); border-right:2px solid #b6c0cc; }
+    thead tr.group-row th.sticky-group-left { left:0; z-index:5; }
+    thead tr.col-row th { position:sticky; top:30px; z-index:2; background:var(--header-bg); border-bottom:2px solid var(--border); border-right:1px solid var(--border); padding:8px 10px; text-align:left; font-size:12px; cursor:pointer; }
+    thead tr.col-row th.col-sticky-name { left:0; z-index:4; background:#e4ebf2; border-right:2px solid #9fb0c2; }
+    tbody td.col-sticky-name { position:sticky; left:0; z-index:1; background:var(--surface); border-right:2px solid #cbd5e1; font-weight:600; }
+    tbody tr:hover td, tbody tr:hover td.col-sticky-name { background:var(--hover-bg); }
+    tbody td { padding:7px 10px; border-bottom:1px solid #eaeef2; border-right:1px solid #f0f3f6; }
+    tbody td.col-statut, thead tr.col-row th.col-statut-hdr { text-align:center; }
+    .badge-statut { display:inline-block; padding:2px 8px; border-radius:10px; font-size:0.78rem; font-weight:600; }
+    .badge-native { background:#e6f4ea; color:#137333; border:1px solid #ceead6; }
+    .badge-endemic { background:#f3e8fd; color:#7627bb; border:1px solid #e9d2fd; }
+    .badge-introduced { background:#fce8e6; color:#c5221f; border:1px solid #fad2cf; }
+    .badge-common { background:#e0f2f1; color:#00695c; border:1px solid #b2dfdb; }
+    .badge-other { background:#f1f3f4; color:#3c4043; border:1px solid #dadce0; }
+    .absent-dzcl { font-style:italic; color:#0969da; }
+    .group-taxon_taxo { background:#e8f1fb; }
+    .group-obs_dz { background:#eaf6ee; }
+    .group-dzcl { background:#fdf3e6; }
+    .group-powo { background:#f2ecfa; }
+    a { color:var(--accent); text-decoration:none; font-weight:500; }
+    a:hover { text-decoration:underline; }
+    .hidden-col { display:none !important; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <h1>Checklist Plantes Vasculaires — Wilaya : DZA.055 - El M&#x27;Ghair</h1>
+    <div class="meta-dates">
+      <span class="meta-pill meta-pill-lieu"><strong>Type de lieu :</strong> Wilaya</span>
+      <span class="meta-pill meta-pill-lieu"><strong>Lieu :</strong> DZA.055 - El M&#x27;Ghair</span>
+      <span class="meta-pill"><strong>Mode :</strong> Sans observations &#x27;casual&#x27;</span>
+      <span class="meta-pill"><strong>Observations locales du :</strong> 24/12/2026</span>
+      <span class="meta-pill"><strong>Checklist DZ du :</strong> 22/12/2026</span>
+      <span class="meta-pill"><strong>POWO du :</strong> 04/06/2026</span>
+      <span class="meta-pill"><strong>Taxo iNat du :</strong> 15/12/2026</span>
+    </div>
+    <div class="controls">
+      <div class="control-group"><label for="searchGenre">Recherche sur le genre</label><input type="text" id="searchGenre" placeholder="Ex. Quercus, Rubus..." /></div>
+      <div class="control-group"><label for="searchGlobal">Recherche texte / taxon</label><input type="text" id="searchGlobal" placeholder="Nom, famille, statut, IPNI..." /></div>
+      <div class="control-group"><label for="filterRang">Rang</label><select id="filterRang"><option value="">Tous les rangs (Genre et inférieurs)</option><option value="Species">Species</option><option value="Subspecies">Subspecies</option></select></div>
+      <div class="control-group"><label for="filterPresence">Présence Algérie / Endémisme</label><select id="filterPresence"><option value="">Tous</option><option value="algeria">Algeria renseigné</option><option value="endemic">Endemic renseigné</option></select></div>
+      <div class="control-group"><label for="sortMode">Tri</label><select id="sortMode"><option value="taxo" selected>Taxonomique (Famille → Tribu → Genre → Espèce &amp; infra)</option><option value="csv">Ordre CSV</option><option value="nom">Alphabétique (Nom)</option></select></div>
+      <button type="button" class="btn-reset" id="btnReset">Réinitialiser</button>
+    </div>
+    <div class="display-options">
+      <label class="toggle-label"><input type="checkbox" id="toggleOptTaxo" /> Afficher les détails taxonomiques</label>
+      <label class="toggle-label"><input type="checkbox" id="togglePowoFull" /> Afficher tous les champs POWO</label>
+    </div>
+    <div class="status-bar">
+      <span id="compteurLignes" class="badge-count">7 / 7 lignes affichées</span>
+      <span>* URL iNaturalist tronquée aux 200 premiers identifiants au-delà de 200 obs</span>
+    </div>
+  </div>
+  <div class="table-wrap" id="tableWrap">
+    <table id="tableTaxons">
+      <thead><tr class="group-row"><th class="group-header group-taxon_taxo sticky-group-left" data-group="taxon_taxo_main" colspan="1">Taxon &amp; Taxonomie</th><th class="group-header group-taxon_taxo hidden-col" data-group="taxon_taxo_details" colspan="4">Détails taxo</th><th class="group-header group-obs_dz" data-group="obs_dz" colspan="3">Observations (DZA.055)</th><th class="group-header group-dzcl" data-group="dzcl" colspan="4">DZCL</th><th class="group-header group-powo" data-group="powo" colspan="3">POWO &amp; Répartition</th></tr><tr class="col-row"><th data-col="0" data-colname="Std_scientific_name" data-type="text" title="Nom scientifique standardisé (reconstitué au format WCVP) — lien vers iNaturalist" class="col-sticky-name">Std_scientific_name <span class="sort-ind">⇅</span></th><th data-col="1" data-colname="taxon_id" data-type="num" title="Identifiant numérique unique du taxon sur iNaturalist" class="col-opt-taxo hidden-col">taxon_id <span class="sort-ind">⇅</span></th><th data-col="2" data-colname="taxon_family_name" data-type="text" title="Famille botanique (taxon_family_name)" class="col-opt-taxo hidden-col">Famille <span class="sort-ind">⇅</span></th><th data-col="3" data-colname="taxon_tribe_name" data-type="text" title="Tribu botanique (taxon_tribe_name)" class="col-opt-taxo hidden-col">Tribu <span class="sort-ind">⇅</span></th><th data-col="4" data-colname="taxon_genus_name" data-type="text" title="Genre botanique (taxon_genus_name)" class="col-opt-taxo hidden-col">Genre <span class="sort-ind">⇅</span></th><th data-col="5" data-colname="rang_identification" data-type="text" title="Rang taxonomique d&#x27;identification (rang_identification)">Rang <span class="sort-ind">⇅</span></th><th data-col="6" data-colname="obs_dz_lien" data-type="num" title="Nombre exact d&#x27;observations dans la wilaya et lien iNaturalist (tronqué à 200 IDs)">Obs <span class="sort-ind">⇅</span></th><th data-col="7" data-colname="Distri_Secteurs_QSM" data-type="text" title="Distribution par Sous Secteurs QSM">Distribution/S <span class="sort-ind">⇅</span></th><th data-col="8" data-colname="DZCL Taxon" data-type="text" title="Nom du taxon tel que listé dans la check-list Algérie (DZCL)">DZCL Taxon <span class="sort-ind">⇅</span></th><th data-col="9" data-colname="DZCL occurrence" data-type="text" title="Statut d&#x27;occurrence dans la check-list Algérie (DZCL occurrence)">DZCL occur. <span class="sort-ind">⇅</span></th><th data-col="10" data-colname="DZCL establishment" data-type="text" title="Statut d&#x27;établissement dans la check-list Algérie (DZCL establishment)" class="col-statut-hdr">DZCL etab. <span class="sort-ind">⇅</span></th><th data-col="11" data-colname="DZCL URL" data-type="text" title="Lien direct vers la fiche du taxon dans la check-list Algérie">DZCL URL <span class="sort-ind">⇅</span></th><th data-col="12" data-colname="POWO_match_type" data-type="text" title="Type de correspondance taxonomique avec le référentiel POWO/WCVP" class="col-powo-extra hidden-col">POWO match <span class="sort-ind">⇅</span></th><th data-col="13" data-colname="POWO_match_detail" data-type="text" title="Détail de la relation taxonomique après résolution" class="col-powo-extra hidden-col">POWO détail <span class="sort-ind">⇅</span></th><th data-col="14" data-colname="POWO_accepted_name" data-type="text" title="Nom scientifique accepté selon POWO / WCVP">POWO_accepted_name <span class="sort-ind">⇅</span></th><th data-col="15" data-colname="POWO_accepted_rank" data-type="text" title="Rang taxonomique du nom accepté selon POWO / WCVP" class="col-powo-extra hidden-col">POWO rank <span class="sort-ind">⇅</span></th><th data-col="16" data-colname="URL_POWO_Accepted_IPNI" data-type="text" title="Lien direct vers la fiche POWO du nom accepté (IPNI)" class="col-powo-extra hidden-col">POWO acc. <span class="sort-ind">⇅</span></th><th data-col="17" data-colname="URL_POWO_Search_Espece" data-type="text" title="Lien de recherche directe de l&#x27;espèce sur POWO" class="col-powo-extra hidden-col">POWO Search <span class="sort-ind">⇅</span></th><th data-col="18" data-colname="Algeria" data-type="text" title="Statut de présence en Algérie selon POWO (native, introduced, etc.)" class="col-statut-hdr">Algeria <span class="sort-ind">⇅</span></th><th data-col="19" data-colname="Endemic" data-type="text" title="Niveau d&#x27;endémisme déduit de la répartition POWO">Endemic <span class="sort-ind">⇅</span></th></tr></thead>
+      <tbody><tr data-genre="atriplex" data-rang="species" data-famille="amaranthaceae" data-tribu="atripliceae" data-bloc-ordre="2" data-espece-base="atriplex mollis" data-rang-ordre="7" data-nom="atriplex mollis" data-algerie="native" data-endemic="" data-search="atriplex mollis | 1510544 | amaranthaceae | atripliceae | atriplex | species | 3 obs | atriplex mollis | present | native | dzcl cl | strict_same_rank | accepted_direct | atriplex mollis | species | powo 163977-1 | search: atriplex mollis | native"><td class="col-sticky-name" data-sort="atriplex mollis"><a href="https://www.inaturalist.org/taxa/1510544" target="_blank" rel="noopener noreferrer" title="Voir la fiche du taxon sur iNaturalist">Atriplex mollis</a></td><td class="col-opt-taxo hidden-col" data-sort="1510544">1510544</td><td class="col-opt-taxo hidden-col" data-sort="amaranthaceae">Amaranthaceae</td><td class="col-opt-taxo hidden-col" data-sort="atripliceae">Atripliceae</td><td class="col-opt-taxo hidden-col" data-sort="atriplex">Atriplex</td><td data-sort="species">Species</td><td data-sort="3"><a href="https://www.inaturalist.org/observations?id=191176204,191176853,191176855" target="_blank" rel="noopener noreferrer" title="Voir les observations (DZA.055) sur iNaturalist">3 obs</a></td><td data-sort=""></td><td data-sort="atriplex mollis">Atriplex mollis</td><td data-sort="present">present</td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort="dzcl cl"><a href="https://www.inaturalist.org/listed_taxa/111655894" target="_blank" rel="noopener noreferrer">DZCL CL</a></td><td class="col-powo-extra hidden-col" data-sort="strict_same_rank">strict_same_rank</td><td class="col-powo-extra hidden-col" data-sort="accepted_direct">accepted_direct</td><td data-sort="atriplex mollis">Atriplex mollis</td><td class="col-powo-extra hidden-col" data-sort="species">Species</td><td class="col-powo-extra hidden-col" data-sort="powo 163977-1"><a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:163977-1" target="_blank" rel="noopener noreferrer">POWO 163977-1</a></td><td class="col-powo-extra hidden-col" data-sort="search: atriplex mollis"><a href="https://powo.science.kew.org/results?q=Atriplex%20mollis" target="_blank" rel="noopener noreferrer">Search: Atriplex mollis</a></td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort=""></td></tr><tr data-genre="pergularia" data-rang="species" data-famille="apocynaceae" data-tribu="asclepiadeae" data-bloc-ordre="2" data-espece-base="pergularia tomentosa" data-rang-ordre="7" data-nom="pergularia tomentosa" data-algerie="native" data-endemic="" data-search="pergularia tomentosa | 199681 | apocynaceae | asclepiadeae | pergularia | species | 1 obs | pergularia tomentosa | present | native | dzcl cl | ambiguous_single_direct_retained | accepted_direct | pergularia tomentosa | species | powo 100411-1 | search: pergularia tomentosa | native"><td class="col-sticky-name" data-sort="pergularia tomentosa"><a href="https://www.inaturalist.org/taxa/199681" target="_blank" rel="noopener noreferrer" title="Voir la fiche du taxon sur iNaturalist">Pergularia tomentosa</a></td><td class="col-opt-taxo hidden-col" data-sort="199681">199681</td><td class="col-opt-taxo hidden-col" data-sort="apocynaceae">Apocynaceae</td><td class="col-opt-taxo hidden-col" data-sort="asclepiadeae">Asclepiadeae</td><td class="col-opt-taxo hidden-col" data-sort="pergularia">Pergularia</td><td data-sort="species">Species</td><td data-sort="1"><a href="https://www.inaturalist.org/observations?id=25930308" target="_blank" rel="noopener noreferrer" title="Voir les observations (DZA.055) sur iNaturalist">1 obs</a></td><td data-sort=""></td><td data-sort="pergularia tomentosa">Pergularia tomentosa</td><td data-sort="present">present</td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort="dzcl cl"><a href="https://www.inaturalist.org/listed_taxa/29061512" target="_blank" rel="noopener noreferrer">DZCL CL</a></td><td class="col-powo-extra hidden-col" data-sort="ambiguous_single_direct_retained">ambiguous_single_direct_retained</td><td class="col-powo-extra hidden-col" data-sort="accepted_direct">accepted_direct</td><td data-sort="pergularia tomentosa">Pergularia tomentosa</td><td class="col-powo-extra hidden-col" data-sort="species">Species</td><td class="col-powo-extra hidden-col" data-sort="powo 100411-1"><a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:100411-1" target="_blank" rel="noopener noreferrer">POWO 100411-1</a></td><td class="col-powo-extra hidden-col" data-sort="search: pergularia tomentosa"><a href="https://powo.science.kew.org/results?q=Pergularia%20tomentosa" target="_blank" rel="noopener noreferrer">Search: Pergularia tomentosa</a></td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort=""></td></tr><tr data-genre="suaeda" data-rang="species" data-famille="amaranthaceae" data-tribu="suaedeae" data-bloc-ordre="2" data-espece-base="suaeda vermiculata" data-rang-ordre="7" data-nom="suaeda vermiculata" data-algerie="native" data-endemic="" data-search="suaeda vermiculata | 461192 | amaranthaceae | suaedeae | suaeda | species | 1 obs | suaeda vermiculata | native | dzcl cl | strict_same_rank | accepted_direct | suaeda vermiculata | species | powo 167589-1 | search: suaeda vermiculata | native"><td class="col-sticky-name" data-sort="suaeda vermiculata"><a href="https://www.inaturalist.org/taxa/461192" target="_blank" rel="noopener noreferrer" title="Voir la fiche du taxon sur iNaturalist">Suaeda vermiculata</a></td><td class="col-opt-taxo hidden-col" data-sort="461192">461192</td><td class="col-opt-taxo hidden-col" data-sort="amaranthaceae">Amaranthaceae</td><td class="col-opt-taxo hidden-col" data-sort="suaedeae">Suaedeae</td><td class="col-opt-taxo hidden-col" data-sort="suaeda">Suaeda</td><td data-sort="species">Species</td><td data-sort="1"><a href="https://www.inaturalist.org/observations?id=25933044" target="_blank" rel="noopener noreferrer" title="Voir les observations (DZA.055) sur iNaturalist">1 obs</a></td><td data-sort=""></td><td data-sort="suaeda vermiculata">Suaeda vermiculata</td><td data-sort=""></td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort="dzcl cl"><a href="https://www.inaturalist.org/listed_taxa/84019930" target="_blank" rel="noopener noreferrer">DZCL CL</a></td><td class="col-powo-extra hidden-col" data-sort="strict_same_rank">strict_same_rank</td><td class="col-powo-extra hidden-col" data-sort="accepted_direct">accepted_direct</td><td data-sort="suaeda vermiculata">Suaeda vermiculata</td><td class="col-powo-extra hidden-col" data-sort="species">Species</td><td class="col-powo-extra hidden-col" data-sort="powo 167589-1"><a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:167589-1" target="_blank" rel="noopener noreferrer">POWO 167589-1</a></td><td class="col-powo-extra hidden-col" data-sort="search: suaeda vermiculata"><a href="https://powo.science.kew.org/results?q=Suaeda%20vermiculata" target="_blank" rel="noopener noreferrer">Search: Suaeda vermiculata</a></td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort=""></td></tr><tr data-genre="launaea" data-rang="species" data-famille="asteraceae" data-tribu="cichorieae" data-bloc-ordre="2" data-espece-base="launaea nudicaulis" data-rang-ordre="7" data-nom="launaea nudicaulis" data-algerie="native" data-endemic="" data-search="launaea nudicaulis | 464562 | asteraceae | cichorieae | launaea | species | 1 obs | launaea nudicaulis | present | native | dzcl cl | strict_same_rank | accepted_direct | launaea nudicaulis | species | powo 229036-1 | search: launaea nudicaulis | native"><td class="col-sticky-name" data-sort="launaea nudicaulis"><a href="https://www.inaturalist.org/taxa/464562" target="_blank" rel="noopener noreferrer" title="Voir la fiche du taxon sur iNaturalist">Launaea nudicaulis</a></td><td class="col-opt-taxo hidden-col" data-sort="464562">464562</td><td class="col-opt-taxo hidden-col" data-sort="asteraceae">Asteraceae</td><td class="col-opt-taxo hidden-col" data-sort="cichorieae">Cichorieae</td><td class="col-opt-taxo hidden-col" data-sort="launaea">Launaea</td><td data-sort="species">Species</td><td data-sort="1"><a href="https://www.inaturalist.org/observations?id=25933078" target="_blank" rel="noopener noreferrer" title="Voir les observations (DZA.055) sur iNaturalist">1 obs</a></td><td data-sort=""></td><td data-sort="launaea nudicaulis">Launaea nudicaulis</td><td data-sort="present">present</td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort="dzcl cl"><a href="https://www.inaturalist.org/listed_taxa/62322999" target="_blank" rel="noopener noreferrer">DZCL CL</a></td><td class="col-powo-extra hidden-col" data-sort="strict_same_rank">strict_same_rank</td><td class="col-powo-extra hidden-col" data-sort="accepted_direct">accepted_direct</td><td data-sort="launaea nudicaulis">Launaea nudicaulis</td><td class="col-powo-extra hidden-col" data-sort="species">Species</td><td class="col-powo-extra hidden-col" data-sort="powo 229036-1"><a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:229036-1" target="_blank" rel="noopener noreferrer">POWO 229036-1</a></td><td class="col-powo-extra hidden-col" data-sort="search: launaea nudicaulis"><a href="https://powo.science.kew.org/results?q=Launaea%20nudicaulis" target="_blank" rel="noopener noreferrer">Search: Launaea nudicaulis</a></td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort=""></td></tr><tr data-genre="anvillea" data-rang="subspecies" data-famille="asteraceae" data-tribu="inuleae" data-bloc-ordre="2" data-espece-base="anvillea garcinii" data-rang-ordre="10" data-nom="anvillea garcinii subsp. radiata" data-algerie="native" data-endemic="" data-search="anvillea garcinii subsp. radiata | 467527 | asteraceae | inuleae | anvillea | subspecies | 1 obs | anvillea garcinii radiata | present | native | dzcl cl | strict_same_rank | accepted_direct | anvillea garcinii subsp. radiata | subspecies | powo 920517-1 | search: anvillea garcinii | native"><td class="col-sticky-name" data-sort="anvillea garcinii subsp. radiata"><a href="https://www.inaturalist.org/taxa/467527" target="_blank" rel="noopener noreferrer" title="Voir la fiche du taxon sur iNaturalist">Anvillea garcinii subsp. radiata</a></td><td class="col-opt-taxo hidden-col" data-sort="467527">467527</td><td class="col-opt-taxo hidden-col" data-sort="asteraceae">Asteraceae</td><td class="col-opt-taxo hidden-col" data-sort="inuleae">Inuleae</td><td class="col-opt-taxo hidden-col" data-sort="anvillea">Anvillea</td><td data-sort="subspecies">Subspecies</td><td data-sort="1"><a href="https://www.inaturalist.org/observations?id=25931107" target="_blank" rel="noopener noreferrer" title="Voir les observations (DZA.055) sur iNaturalist">1 obs</a></td><td data-sort=""></td><td data-sort="anvillea garcinii radiata">Anvillea garcinii radiata</td><td data-sort="present">present</td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort="dzcl cl"><a href="https://www.inaturalist.org/listed_taxa/57487807" target="_blank" rel="noopener noreferrer">DZCL CL</a></td><td class="col-powo-extra hidden-col" data-sort="strict_same_rank">strict_same_rank</td><td class="col-powo-extra hidden-col" data-sort="accepted_direct">accepted_direct</td><td data-sort="anvillea garcinii subsp. radiata">Anvillea garcinii subsp. radiata</td><td class="col-powo-extra hidden-col" data-sort="subspecies">Subspecies</td><td class="col-powo-extra hidden-col" data-sort="powo 920517-1"><a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:920517-1" target="_blank" rel="noopener noreferrer">POWO 920517-1</a></td><td class="col-powo-extra hidden-col" data-sort="search: anvillea garcinii"><a href="https://powo.science.kew.org/results?q=Anvillea%20garcinii" target="_blank" rel="noopener noreferrer">Search: Anvillea garcinii</a></td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort=""></td></tr><tr data-genre="anabasis" data-rang="species" data-famille="amaranthaceae" data-tribu="salsoleae" data-bloc-ordre="2" data-espece-base="anabasis articulata" data-rang-ordre="7" data-nom="anabasis articulata" data-algerie="native" data-endemic="" data-search="anabasis articulata | 496055 | amaranthaceae | salsoleae | anabasis | species | 1 obs | anabasis articulata | present | native | dzcl cl | ambiguous_single_direct_retained | accepted_direct | anabasis articulata | species | powo 163391-1 | search: anabasis articulata | native"><td class="col-sticky-name" data-sort="anabasis articulata"><a href="https://www.inaturalist.org/taxa/496055" target="_blank" rel="noopener noreferrer" title="Voir la fiche du taxon sur iNaturalist">Anabasis articulata</a></td><td class="col-opt-taxo hidden-col" data-sort="496055">496055</td><td class="col-opt-taxo hidden-col" data-sort="amaranthaceae">Amaranthaceae</td><td class="col-opt-taxo hidden-col" data-sort="salsoleae">Salsoleae</td><td class="col-opt-taxo hidden-col" data-sort="anabasis">Anabasis</td><td data-sort="species">Species</td><td data-sort="1"><a href="https://www.inaturalist.org/observations?id=356549377" target="_blank" rel="noopener noreferrer" title="Voir les observations (DZA.055) sur iNaturalist">1 obs</a></td><td data-sort=""></td><td data-sort="anabasis articulata">Anabasis articulata</td><td data-sort="present">present</td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort="dzcl cl"><a href="https://www.inaturalist.org/listed_taxa/92737442" target="_blank" rel="noopener noreferrer">DZCL CL</a></td><td class="col-powo-extra hidden-col" data-sort="ambiguous_single_direct_retained">ambiguous_single_direct_retained</td><td class="col-powo-extra hidden-col" data-sort="accepted_direct">accepted_direct</td><td data-sort="anabasis articulata">Anabasis articulata</td><td class="col-powo-extra hidden-col" data-sort="species">Species</td><td class="col-powo-extra hidden-col" data-sort="powo 163391-1"><a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:163391-1" target="_blank" rel="noopener noreferrer">POWO 163391-1</a></td><td class="col-powo-extra hidden-col" data-sort="search: anabasis articulata"><a href="https://powo.science.kew.org/results?q=Anabasis%20articulata" target="_blank" rel="noopener noreferrer">Search: Anabasis articulata</a></td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort=""></td></tr><tr data-genre="caroxylon" data-rang="species" data-famille="amaranthaceae" data-tribu="caroxyleae" data-bloc-ordre="2" data-espece-base="caroxylon imbricatum" data-rang-ordre="7" data-nom="caroxylon imbricatum" data-algerie="native" data-endemic="" data-search="caroxylon imbricatum | 967408 | amaranthaceae | caroxyleae | caroxylon | species | 1 obs | caroxylon imbricatum | present | native | dzcl cl | strict_same_rank | accepted_direct | caroxylon imbricatum | species | powo 164641-1 | search: caroxylon imbricatum | native"><td class="col-sticky-name" data-sort="caroxylon imbricatum"><a href="https://www.inaturalist.org/taxa/967408" target="_blank" rel="noopener noreferrer" title="Voir la fiche du taxon sur iNaturalist">Caroxylon imbricatum</a></td><td class="col-opt-taxo hidden-col" data-sort="967408">967408</td><td class="col-opt-taxo hidden-col" data-sort="amaranthaceae">Amaranthaceae</td><td class="col-opt-taxo hidden-col" data-sort="caroxyleae">Caroxyleae</td><td class="col-opt-taxo hidden-col" data-sort="caroxylon">Caroxylon</td><td data-sort="species">Species</td><td data-sort="1"><a href="https://www.inaturalist.org/observations?id=356549946" target="_blank" rel="noopener noreferrer" title="Voir les observations (DZA.055) sur iNaturalist">1 obs</a></td><td data-sort=""></td><td data-sort="caroxylon imbricatum">Caroxylon imbricatum</td><td data-sort="present">present</td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort="dzcl cl"><a href="https://www.inaturalist.org/listed_taxa/109191707" target="_blank" rel="noopener noreferrer">DZCL CL</a></td><td class="col-powo-extra hidden-col" data-sort="strict_same_rank">strict_same_rank</td><td class="col-powo-extra hidden-col" data-sort="accepted_direct">accepted_direct</td><td data-sort="caroxylon imbricatum">Caroxylon imbricatum</td><td class="col-powo-extra hidden-col" data-sort="species">Species</td><td class="col-powo-extra hidden-col" data-sort="powo 164641-1"><a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:164641-1" target="_blank" rel="noopener noreferrer">POWO 164641-1</a></td><td class="col-powo-extra hidden-col" data-sort="search: caroxylon imbricatum"><a href="https://powo.science.kew.org/results?q=Caroxylon%20imbricatum" target="_blank" rel="noopener noreferrer">Search: Caroxylon imbricatum</a></td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort=""></td></tr></tbody>
+    </table>
+  </div>
+  <script>
+    (function() {
+      const searchGenre = document.getElementById("searchGenre");
+      const searchGlobal = document.getElementById("searchGlobal");
+      const filterRang = document.getElementById("filterRang");
+      const filterPresence = document.getElementById("filterPresence");
+      const sortMode = document.getElementById("sortMode");
+      const toggleOptTaxo = document.getElementById("toggleOptTaxo");
+      const togglePowoFull = document.getElementById("togglePowoFull");
+      const btnReset = document.getElementById("btnReset");
+      const compteur = document.getElementById("compteurLignes");
+      const tbody = document.querySelector("#tableTaxons tbody");
+      const rows = Array.from(tbody.querySelectorAll("tr"));
+      rows.forEach((tr, i) => { tr.dataset.csvIdx = String(i); });
+      const totalRows = rows.length;
+      function appliquerOptionsColonnes() {
+        const showOptTaxo = toggleOptTaxo.checked, showPowoFull = togglePowoFull.checked;
+        document.querySelectorAll(".col-opt-taxo").forEach(el => el.classList.toggle("hidden-col", !showOptTaxo));
+        const thD = document.querySelector('th[data-group="taxon_taxo_details"]');
+        if (thD) thD.classList.toggle("hidden-col", !showOptTaxo);
+        document.querySelectorAll(".col-powo-extra").forEach(el => el.classList.toggle("hidden-col", !showPowoFull));
+        const thP = document.querySelector('th[data-group="powo"]');
+        if (thP) thP.colSpan = showPowoFull ? 8 : 3;
+      }
+      function appliquerTriCourant() {
+        const mode = sortMode.value, cmp = (x, y) => x.localeCompare(y, "fr", { sensitivity: "base" });
+        if (mode === "csv") rows.sort((a, b) => (+a.dataset.csvIdx) - (+b.dataset.csvIdx));
+        else if (mode === "nom") rows.sort((a, b) => cmp(a.dataset.nom || "", b.dataset.nom || ""));
+        else rows.sort((a, b) =>
+          cmp(a.dataset.famille || "zzz", b.dataset.famille || "zzz")
+          || cmp(a.dataset.tribu || "zzz", b.dataset.tribu || "zzz")
+          || cmp(a.dataset.genre || "zzz", b.dataset.genre || "zzz")
+          || ((+a.dataset.blocOrdre) - (+b.dataset.blocOrdre))
+          || cmp(a.dataset.especeBase || "", b.dataset.especeBase || "")
+          || ((+a.dataset.rangOrdre) - (+b.dataset.rangOrdre))
+          || cmp(a.dataset.nom || "", b.dataset.nom || "")
+        );
+        rows.forEach(tr => tbody.appendChild(tr));
+      }
+      function appliquerFiltres() {
+        const qG = searchGenre.value.trim().toLowerCase(), qGl = searchGlobal.value.trim().toLowerCase(), rS = filterRang.value.trim().toLowerCase(), pS = filterPresence.value.trim().toLowerCase();
+        let vis = 0;
+        for (const tr of rows) {
+          let ok = true;
+          if (qG && !(tr.dataset.genre || "").includes(qG)) ok = false;
+          if (ok && qGl && !(tr.dataset.search || "").includes(qGl)) ok = false;
+          if (ok && rS && (tr.dataset.rang || "") !== rS) ok = false;
+          if (ok && pS === "algeria" && (!tr.dataset.algerie || ["non","false","0","absent"].includes(tr.dataset.algerie))) ok = false;
+          if (ok && pS === "endemic" && (!tr.dataset.endemic || ["non","false","0"].includes(tr.dataset.endemic))) ok = false;
+          tr.style.display = ok ? "" : "none";
+          if (ok) vis++;
+        }
+        compteur.textContent = `${vis} / ${totalRows} lignes affichées`;
+      }
+      [searchGenre, searchGlobal].forEach(el => el.addEventListener("input", appliquerFiltres));
+      [filterRang, filterPresence].forEach(el => el.addEventListener("change", appliquerFiltres));
+      sortMode.addEventListener("change", appliquerTriCourant);
+      toggleOptTaxo.addEventListener("change", appliquerOptionsColonnes);
+      togglePowoFull.addEventListener("change", appliquerOptionsColonnes);
+      btnReset.addEventListener("click", () => { searchGenre.value = ""; searchGlobal.value = ""; filterRang.value = ""; filterPresence.value = ""; sortMode.value = "taxo"; toggleOptTaxo.checked = false; togglePowoFull.checked = false; appliquerOptionsColonnes(); appliquerTriCourant(); appliquerFiltres(); });
+      appliquerOptionsColonnes(); appliquerTriCourant();
+    })();
+  </script>
+</body>
+</html>
