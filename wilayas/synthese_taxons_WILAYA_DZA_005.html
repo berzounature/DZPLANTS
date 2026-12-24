@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checklist Plantes Vasculaires — Wilaya : DZA.005 - Adrar</title>
+  <style>
+    :root { --bg:#f6f8fa; --surface:#ffffff; --border:#d0d7de; --text:#1f2328; --muted:#57606a; --accent:#1b6b3a; --accent-soft:#eef7f1; --header-bg:#eef2f6; --hover-bg:#f3f8f5; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+    .top-bar {
+      flex: 0 0 auto;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      margin: 0;
+    }
+    h1 { margin:0 0 8px 0; font-size:19px; }
+    .meta-dates { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px; font-size:12px; }
+    .meta-pill { background:#f0f4f8; border:1px solid var(--border); border-radius:6px; padding:4px 10px; color:var(--text); }
+    .meta-pill-lieu { background:#eef7f1; border-color:#81c784; color:#1b5e20; }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; }
+    .control-group { display:flex; flex-direction:column; gap:4px; }
+    .control-group label { font-size:11px; font-weight:600; color:var(--muted); }
+    input[type="text"], select { height:34px; padding:0 10px; border:1px solid var(--border); border-radius:6px; background:#fff; color:var(--text); font-size:13px; min-width:185px; }
+    .display-options { margin-top:10px; padding-top:8px; border-top:1px dashed var(--border); display:flex; flex-wrap:wrap; gap:22px; align-items:center; font-size:12px; }
+    .toggle-label { display:inline-flex; align-items:center; gap:7px; cursor:pointer; font-weight:600; }
+    .btn-reset { height:34px; padding:0 14px; border:1px solid var(--border); border-radius:6px; background:var(--header-bg); font-weight:600; cursor:pointer; }
+    .status-bar { margin-top:10px; padding-top:8px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted); }
+    .badge-count { background:var(--accent-soft); color:var(--accent); font-weight:700; padding:3px 9px; border-radius:999px; }
+    a.badge-qsm { display:inline-block; padding:2px 9px; border-radius:10px; font-size:0.78rem; font-weight:600; color:#0d47a1; background:#a5d6a7; border:1px solid #66bb6a; text-decoration:none; }
+    .table-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      background: var(--surface);
+      overflow: auto;
+    }
+    .table-wrap::-webkit-scrollbar { height: 12px; width: 12px; }
+    .table-wrap::-webkit-scrollbar-track { background: #eef2f6; }
+    .table-wrap::-webkit-scrollbar-thumb { background: #9fb0c2; border-radius: 6px; }
+    .table-wrap::-webkit-scrollbar-thumb:hover { background: #6e7781; }
+    table {
+      width: max-content;
+      min-width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      white-space: nowrap;
+    }
+    thead tr.group-row th { position:sticky; top:0; z-index:3; text-align:center; font-size:12px; font-weight:700; padding:7px 10px; border-bottom:1px solid var(--border); border-right:2px solid #b6c0cc; }
+    thead tr.group-row th.sticky-group-left { left:0; z-index:5; }
+    thead tr.col-row th { position:sticky; top:30px; z-index:2; background:var(--header-bg); border-bottom:2px solid var(--border); border-right:1px solid var(--border); padding:8px 10px; text-align:left; font-size:12px; cursor:pointer; }
+    thead tr.col-row th.col-sticky-name { left:0; z-index:4; background:#e4ebf2; border-right:2px solid #9fb0c2; }
+    tbody td.col-sticky-name { position:sticky; left:0; z-index:1; background:var(--surface); border-right:2px solid #cbd5e1; font-weight:600; }
+    tbody tr:hover td, tbody tr:hover td.col-sticky-name { background:var(--hover-bg); }
+    tbody td { padding:7px 10px; border-bottom:1px solid #eaeef2; border-right:1px solid #f0f3f6; }
+    tbody td.col-statut, thead tr.col-row th.col-statut-hdr { text-align:center; }
+    .badge-statut { display:inline-block; padding:2px 8px; border-radius:10px; font-size:0.78rem; font-weight:600; }
+    .badge-native { background:#e6f4ea; color:#137333; border:1px solid #ceead6; }
+    .badge-endemic { background:#f3e8fd; color:#7627bb; border:1px solid #e9d2fd; }
+    .badge-introduced { background:#fce8e6; color:#c5221f; border:1px solid #fad2cf; }
+    .badge-common { background:#e0f2f1; color:#00695c; border:1px solid #b2dfdb; }
+    .badge-other { background:#f1f3f4; color:#3c4043; border:1px solid #dadce0; }
+    .absent-dzcl { font-style:italic; color:#0969da; }
+    .group-taxon_taxo { background:#e8f1fb; }
+    .group-obs_dz { background:#eaf6ee; }
+    .group-dzcl { background:#fdf3e6; }
+    .group-powo { background:#f2ecfa; }
+    a { color:var(--accent); text-decoration:none; font-weight:500; }
+    a:hover { text-decoration:underline; }
+    .hidden-col { display:none !important; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <h1>Checklist Plantes Vasculaires — Wilaya : DZA.005 - Adrar</h1>
+    <div class="meta-dates">
+      <span class="meta-pill meta-pill-lieu"><strong>Type de lieu :</strong> Wilaya</span>
+      <span class="meta-pill meta-pill-lieu"><strong>Lieu :</strong> DZA.005 - Adrar</span>
+      <span class="meta-pill"><strong>Mode :</strong> Sans observations &#x27;casual&#x27;</span>
+      <span class="meta-pill"><strong>Observations locales du :</strong> 24/12/2026</span>
+      <span class="meta-pill"><strong>Checklist DZ du :</strong> 22/12/2026</span>
+      <span class="meta-pill"><strong>POWO du :</strong> 04/06/2026</span>
+      <span class="meta-pill"><strong>Taxo iNat du :</strong> 15/12/2026</span>
+    </div>
+    <div class="controls">
+      <div class="control-group"><label for="searchGenre">Recherche sur le genre</label><input type="text" id="searchGenre" placeholder="Ex. Quercus, Rubus..." /></div>
+      <div class="control-group"><label for="searchGlobal">Recherche texte / taxon</label><input type="text" id="searchGlobal" placeholder="Nom, famille, statut, IPNI..." /></div>
+      <div class="control-group"><label for="filterRang">Rang</label><select id="filterRang"><option value="">Tous les rangs (Genre et inférieurs)</option><option value="Genus">Genus</option><option value="Species">Species</option></select></div>
+      <div class="control-group"><label for="filterPresence">Présence Algérie / Endémisme</label><select id="filterPresence"><option value="">Tous</option><option value="algeria">Algeria renseigné</option><option value="endemic">Endemic renseigné</option></select></div>
+      <div class="control-group"><label for="sortMode">Tri</label><select id="sortMode"><option value="taxo" selected>Taxonomique (Famille → Tribu → Genre → Espèce &amp; infra)</option><option value="csv">Ordre CSV</option><option value="nom">Alphabétique (Nom)</option></select></div>
+      <button type="button" class="btn-reset" id="btnReset">Réinitialiser</button>
+    </div>
+    <div class="display-options">
+      <label class="toggle-label"><input type="checkbox" id="toggleOptTaxo" /> Afficher les détails taxonomiques</label>
+      <label class="toggle-label"><input type="checkbox" id="togglePowoFull" /> Afficher tous les champs POWO</label>
+    </div>
+    <div class="status-bar">
+      <span id="compteurLignes" class="badge-count">6 / 6 lignes affichées</span>
+      <span>* URL iNaturalist tronquée aux 200 premiers identifiants au-delà de 200 obs</span>
+    </div>
+  </div>
+  <div class="table-wrap" id="tableWrap">
+    <table id="tableTaxons">
+      <thead><tr class="group-row"><th class="group-header group-taxon_taxo sticky-group-left" data-group="taxon_taxo_main" colspan="1">Taxon &amp; Taxonomie</th><th class="group-header group-taxon_taxo hidden-col" data-group="taxon_taxo_details" colspan="4">Détails taxo</th><th class="group-header group-obs_dz" data-group="obs_dz" colspan="3">Observations (DZA.005)</th><th class="group-header group-dzcl" data-group="dzcl" colspan="4">DZCL</th><th class="group-header group-powo" data-group="powo" colspan="3">POWO &amp; Répartition</th></tr><tr class="col-row"><th data-col="0" data-colname="Std_scientific_name" data-type="text" title="Nom scientifique standardisé (reconstitué au format WCVP) — lien vers iNaturalist" class="col-sticky-name">Std_scientific_name <span class="sort-ind">⇅</span></th><th data-col="1" data-colname="taxon_id" data-type="num" title="Identifiant numérique unique du taxon sur iNaturalist" class="col-opt-taxo hidden-col">taxon_id <span class="sort-ind">⇅</span></th><th data-col="2" data-colname="taxon_family_name" data-type="text" title="Famille botanique (taxon_family_name)" class="col-opt-taxo hidden-col">Famille <span class="sort-ind">⇅</span></th><th data-col="3" data-colname="taxon_tribe_name" data-type="text" title="Tribu botanique (taxon_tribe_name)" class="col-opt-taxo hidden-col">Tribu <span class="sort-ind">⇅</span></th><th data-col="4" data-colname="taxon_genus_name" data-type="text" title="Genre botanique (taxon_genus_name)" class="col-opt-taxo hidden-col">Genre <span class="sort-ind">⇅</span></th><th data-col="5" data-colname="rang_identification" data-type="text" title="Rang taxonomique d&#x27;identification (rang_identification)">Rang <span class="sort-ind">⇅</span></th><th data-col="6" data-colname="obs_dz_lien" data-type="num" title="Nombre exact d&#x27;observations dans la wilaya et lien iNaturalist (tronqué à 200 IDs)">Obs <span class="sort-ind">⇅</span></th><th data-col="7" data-colname="Distri_Secteurs_QSM" data-type="text" title="Distribution par Sous Secteurs QSM">Distribution/S <span class="sort-ind">⇅</span></th><th data-col="8" data-colname="DZCL Taxon" data-type="text" title="Nom du taxon tel que listé dans la check-list Algérie (DZCL)">DZCL Taxon <span class="sort-ind">⇅</span></th><th data-col="9" data-colname="DZCL occurrence" data-type="text" title="Statut d&#x27;occurrence dans la check-list Algérie (DZCL occurrence)">DZCL occur. <span class="sort-ind">⇅</span></th><th data-col="10" data-colname="DZCL establishment" data-type="text" title="Statut d&#x27;établissement dans la check-list Algérie (DZCL establishment)" class="col-statut-hdr">DZCL etab. <span class="sort-ind">⇅</span></th><th data-col="11" data-colname="DZCL URL" data-type="text" title="Lien direct vers la fiche du taxon dans la check-list Algérie">DZCL URL <span class="sort-ind">⇅</span></th><th data-col="12" data-colname="POWO_match_type" data-type="text" title="Type de correspondance taxonomique avec le référentiel POWO/WCVP" class="col-powo-extra hidden-col">POWO match <span class="sort-ind">⇅</span></th><th data-col="13" data-colname="POWO_match_detail" data-type="text" title="Détail de la relation taxonomique après résolution" class="col-powo-extra hidden-col">POWO détail <span class="sort-ind">⇅</span></th><th data-col="14" data-colname="POWO_accepted_name" data-type="text" title="Nom scientifique accepté selon POWO / WCVP">POWO_accepted_name <span class="sort-ind">⇅</span></th><th data-col="15" data-colname="POWO_accepted_rank" data-type="text" title="Rang taxonomique du nom accepté selon POWO / WCVP" class="col-powo-extra hidden-col">POWO rank <span class="sort-ind">⇅</span></th><th data-col="16" data-colname="URL_POWO_Accepted_IPNI" data-type="text" title="Lien direct vers la fiche POWO du nom accepté (IPNI)" class="col-powo-extra hidden-col">POWO acc. <span class="sort-ind">⇅</span></th><th data-col="17" data-colname="URL_POWO_Search_Espece" data-type="text" title="Lien de recherche directe de l&#x27;espèce sur POWO" class="col-powo-extra hidden-col">POWO Search <span class="sort-ind">⇅</span></th><th data-col="18" data-colname="Algeria" data-type="text" title="Statut de présence en Algérie selon POWO (native, introduced, etc.)" class="col-statut-hdr">Algeria <span class="sort-ind">⇅</span></th><th data-col="19" data-colname="Endemic" data-type="text" title="Niveau d&#x27;endémisme déduit de la répartition POWO">Endemic <span class="sort-ind">⇅</span></th></tr></thead>
+      <tbody><tr data-genre="calotropis" data-rang="species" data-famille="apocynaceae" data-tribu="asclepiadeae" data-bloc-ordre="2" data-espece-base="calotropis procera" data-rang-ordre="7" data-nom="calotropis procera" data-algerie="native" data-endemic="" data-search="calotropis procera | 120917 | apocynaceae | asclepiadeae | calotropis | species | 1 obs | calotropis procera | present | native | dzcl cl | strict_same_rank | accepted_direct | calotropis procera | species | powo 1004515-2 | search: calotropis procera | native"><td class="col-sticky-name" data-sort="calotropis procera"><a href="https://www.inaturalist.org/taxa/120917" target="_blank" rel="noopener noreferrer" title="Voir la fiche du taxon sur iNaturalist">Calotropis procera</a></td><td class="col-opt-taxo hidden-col" data-sort="120917">120917</td><td class="col-opt-taxo hidden-col" data-sort="apocynaceae">Apocynaceae</td><td class="col-opt-taxo hidden-col" data-sort="asclepiadeae">Asclepiadeae</td><td class="col-opt-taxo hidden-col" data-sort="calotropis">Calotropis</td><td data-sort="species">Species</td><td data-sort="1"><a href="https://www.inaturalist.org/observations?id=359317120" target="_blank" rel="noopener noreferrer" title="Voir les observations (DZA.005) sur iNaturalist">1 obs</a></td><td data-sort=""></td><td data-sort="calotropis procera">Calotropis procera</td><td data-sort="present">present</td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort="dzcl cl"><a href="https://www.inaturalist.org/listed_taxa/5835806" target="_blank" rel="noopener noreferrer">DZCL CL</a></td><td class="col-powo-extra hidden-col" data-sort="strict_same_rank">strict_same_rank</td><td class="col-powo-extra hidden-col" data-sort="accepted_direct">accepted_direct</td><td data-sort="calotropis procera">Calotropis procera</td><td class="col-powo-extra hidden-col" data-sort="species">Species</td><td class="col-powo-extra hidden-col" data-sort="powo 1004515-2"><a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:1004515-2" target="_blank" rel="noopener noreferrer">POWO 1004515-2</a></td><td class="col-powo-extra hidden-col" data-sort="search: calotropis procera"><a href="https://powo.science.kew.org/results?q=Calotropis%20procera" target="_blank" rel="noopener noreferrer">Search: Calotropis procera</a></td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort=""></td></tr><tr data-genre="tamarix" data-rang="species" data-famille="tamaricaceae" data-tribu="" data-bloc-ordre="2" data-espece-base="tamarix gallica" data-rang-ordre="7" data-nom="tamarix gallica" data-algerie="native" data-endemic="" data-search="tamarix gallica | 51303 | tamaricaceae | tamarix | species | 1 obs | tamarix gallica | present | native | dzcl cl | strict_same_rank | accepted_direct | tamarix gallica | species | powo 828110-1 | search: tamarix gallica | native"><td class="col-sticky-name" data-sort="tamarix gallica"><a href="https://www.inaturalist.org/taxa/51303" target="_blank" rel="noopener noreferrer" title="Voir la fiche du taxon sur iNaturalist">Tamarix gallica</a></td><td class="col-opt-taxo hidden-col" data-sort="51303">51303</td><td class="col-opt-taxo hidden-col" data-sort="tamaricaceae">Tamaricaceae</td><td class="col-opt-taxo hidden-col" data-sort=""></td><td class="col-opt-taxo hidden-col" data-sort="tamarix">Tamarix</td><td data-sort="species">Species</td><td data-sort="1"><a href="https://www.inaturalist.org/observations?id=106237887" target="_blank" rel="noopener noreferrer" title="Voir les observations (DZA.005) sur iNaturalist">1 obs</a></td><td data-sort=""></td><td data-sort="tamarix gallica">Tamarix gallica</td><td data-sort="present">present</td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort="dzcl cl"><a href="https://www.inaturalist.org/listed_taxa/106152245" target="_blank" rel="noopener noreferrer">DZCL CL</a></td><td class="col-powo-extra hidden-col" data-sort="strict_same_rank">strict_same_rank</td><td class="col-powo-extra hidden-col" data-sort="accepted_direct">accepted_direct</td><td data-sort="tamarix gallica">Tamarix gallica</td><td class="col-powo-extra hidden-col" data-sort="species">Species</td><td class="col-powo-extra hidden-col" data-sort="powo 828110-1"><a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:828110-1" target="_blank" rel="noopener noreferrer">POWO 828110-1</a></td><td class="col-powo-extra hidden-col" data-sort="search: tamarix gallica"><a href="https://powo.science.kew.org/results?q=Tamarix%20gallica" target="_blank" rel="noopener noreferrer">Search: Tamarix gallica</a></td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort=""></td></tr><tr data-genre="sonchus" data-rang="genus" data-famille="asteraceae" data-tribu="cichorieae" data-bloc-ordre="0" data-espece-base="sonchus" data-rang-ordre="1" data-nom="sonchus" data-algerie="native" data-endemic="" data-search="sonchus | 53270 | asteraceae | cichorieae | sonchus | genus | 1 obs | secteurs qsm | sonchus | present | native | dzcl cl | strict_same_rank | accepted_direct | sonchus | genus | powo 327341-2 | native"><td class="col-sticky-name" data-sort="sonchus"><a href="https://www.inaturalist.org/taxa/53270" target="_blank" rel="noopener noreferrer" title="Voir la fiche du taxon sur iNaturalist">Sonchus</a></td><td class="col-opt-taxo hidden-col" data-sort="53270">53270</td><td class="col-opt-taxo hidden-col" data-sort="asteraceae">Asteraceae</td><td class="col-opt-taxo hidden-col" data-sort="cichorieae">Cichorieae</td><td class="col-opt-taxo hidden-col" data-sort="sonchus">Sonchus</td><td data-sort="genus">Genus</td><td data-sort="1"><a href="https://www.inaturalist.org/observations?id=106237884" target="_blank" rel="noopener noreferrer" title="Voir les observations (DZA.005) sur iNaturalist">1 obs</a></td><td data-sort="secteurs qsm"><a class="badge-qsm" href="https://berzou-page-naturaliste-001.netlify.app/rapport_phytogeo_Sonchus_dz.html" target="_blank" rel="noopener noreferrer">Secteurs QSM</a></td><td data-sort="sonchus">Sonchus</td><td data-sort="present">present</td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort="dzcl cl"><a href="https://www.inaturalist.org/listed_taxa/149830333" target="_blank" rel="noopener noreferrer">DZCL CL</a></td><td class="col-powo-extra hidden-col" data-sort="strict_same_rank">strict_same_rank</td><td class="col-powo-extra hidden-col" data-sort="accepted_direct">accepted_direct</td><td data-sort="sonchus">Sonchus</td><td class="col-powo-extra hidden-col" data-sort="genus">Genus</td><td class="col-powo-extra hidden-col" data-sort="powo 327341-2"><a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:327341-2" target="_blank" rel="noopener noreferrer">POWO 327341-2</a></td><td class="col-powo-extra hidden-col" data-sort=""></td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort=""></td></tr><tr data-genre="helianthus" data-rang="species" data-famille="asteraceae" data-tribu="heliantheae" data-bloc-ordre="2" data-espece-base="helianthus annuus" data-rang-ordre="7" data-nom="helianthus annuus" data-algerie="absent" data-endemic="" data-search="helianthus annuus | 57983 | asteraceae | heliantheae | helianthus | species | 1 obs | helianthus annuus | introduced | dzcl cl | strict_same_rank | accepted_direct | helianthus annuus | species | powo 119003-2 | search: helianthus annuus | absent"><td class="col-sticky-name" data-sort="helianthus annuus"><a href="https://www.inaturalist.org/taxa/57983" target="_blank" rel="noopener noreferrer" title="Voir la fiche du taxon sur iNaturalist">Helianthus annuus</a></td><td class="col-opt-taxo hidden-col" data-sort="57983">57983</td><td class="col-opt-taxo hidden-col" data-sort="asteraceae">Asteraceae</td><td class="col-opt-taxo hidden-col" data-sort="heliantheae">Heliantheae</td><td class="col-opt-taxo hidden-col" data-sort="helianthus">Helianthus</td><td data-sort="species">Species</td><td data-sort="1"><a href="https://www.inaturalist.org/observations?id=357117641" target="_blank" rel="noopener noreferrer" title="Voir les observations (DZA.005) sur iNaturalist">1 obs</a></td><td data-sort=""></td><td data-sort="helianthus annuus">Helianthus annuus</td><td data-sort=""></td><td class="col-statut" data-sort="introduced"><span class="badge-statut badge-introduced">introduced</span></td><td data-sort="dzcl cl"><a href="https://www.inaturalist.org/listed_taxa/121999128" target="_blank" rel="noopener noreferrer">DZCL CL</a></td><td class="col-powo-extra hidden-col" data-sort="strict_same_rank">strict_same_rank</td><td class="col-powo-extra hidden-col" data-sort="accepted_direct">accepted_direct</td><td data-sort="helianthus annuus">Helianthus annuus</td><td class="col-powo-extra hidden-col" data-sort="species">Species</td><td class="col-powo-extra hidden-col" data-sort="powo 119003-2"><a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:119003-2" target="_blank" rel="noopener noreferrer">POWO 119003-2</a></td><td class="col-powo-extra hidden-col" data-sort="search: helianthus annuus"><a href="https://powo.science.kew.org/results?q=Helianthus%20annuus" target="_blank" rel="noopener noreferrer">Search: Helianthus annuus</a></td><td class="col-statut" data-sort="absent"><span class="badge-statut badge-other">absent</span></td><td data-sort=""></td></tr><tr data-genre="brassica" data-rang="species" data-famille="brassicaceae" data-tribu="brassiceae" data-bloc-ordre="2" data-espece-base="brassica napus" data-rang-ordre="7" data-nom="brassica napus" data-algerie="introduced" data-endemic="" data-search="brassica napus | 75869 | brassicaceae | brassiceae | brassica | species | 1 obs | brassica napus | dzcl cl | strict_same_rank | accepted_direct | brassica napus | species | powo 279419-1 | search: brassica napus | introduced"><td class="col-sticky-name" data-sort="brassica napus"><a href="https://www.inaturalist.org/taxa/75869" target="_blank" rel="noopener noreferrer" title="Voir la fiche du taxon sur iNaturalist">Brassica napus</a></td><td class="col-opt-taxo hidden-col" data-sort="75869">75869</td><td class="col-opt-taxo hidden-col" data-sort="brassicaceae">Brassicaceae</td><td class="col-opt-taxo hidden-col" data-sort="brassiceae">Brassiceae</td><td class="col-opt-taxo hidden-col" data-sort="brassica">Brassica</td><td data-sort="species">Species</td><td data-sort="1"><a href="https://www.inaturalist.org/observations?id=106237875" target="_blank" rel="noopener noreferrer" title="Voir les observations (DZA.005) sur iNaturalist">1 obs</a></td><td data-sort=""></td><td data-sort="brassica napus">Brassica napus</td><td data-sort=""></td><td class="col-statut" data-sort=""><span class="statut-empty">-</span></td><td data-sort="dzcl cl"><a href="https://www.inaturalist.org/listed_taxa/82779548" target="_blank" rel="noopener noreferrer">DZCL CL</a></td><td class="col-powo-extra hidden-col" data-sort="strict_same_rank">strict_same_rank</td><td class="col-powo-extra hidden-col" data-sort="accepted_direct">accepted_direct</td><td data-sort="brassica napus">Brassica napus</td><td class="col-powo-extra hidden-col" data-sort="species">Species</td><td class="col-powo-extra hidden-col" data-sort="powo 279419-1"><a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:279419-1" target="_blank" rel="noopener noreferrer">POWO 279419-1</a></td><td class="col-powo-extra hidden-col" data-sort="search: brassica napus"><a href="https://powo.science.kew.org/results?q=Brassica%20napus" target="_blank" rel="noopener noreferrer">Search: Brassica napus</a></td><td class="col-statut" data-sort="introduced"><span class="badge-statut badge-introduced">introduced</span></td><td data-sort=""></td></tr><tr data-genre="caroxylon" data-rang="genus" data-famille="amaranthaceae" data-tribu="caroxyleae" data-bloc-ordre="0" data-espece-base="caroxylon" data-rang-ordre="1" data-nom="caroxylon" data-algerie="native" data-endemic="" data-search="caroxylon | 889494 | amaranthaceae | caroxyleae | caroxylon | genus | 1 obs | secteurs qsm | caroxylon | dzcl cl | strict_same_rank | accepted_direct | caroxylon | genus | powo 6802-1 | native"><td class="col-sticky-name" data-sort="caroxylon"><a href="https://www.inaturalist.org/taxa/889494" target="_blank" rel="noopener noreferrer" title="Voir la fiche du taxon sur iNaturalist">Caroxylon</a></td><td class="col-opt-taxo hidden-col" data-sort="889494">889494</td><td class="col-opt-taxo hidden-col" data-sort="amaranthaceae">Amaranthaceae</td><td class="col-opt-taxo hidden-col" data-sort="caroxyleae">Caroxyleae</td><td class="col-opt-taxo hidden-col" data-sort="caroxylon">Caroxylon</td><td data-sort="genus">Genus</td><td data-sort="1"><a href="https://www.inaturalist.org/observations?id=193207586" target="_blank" rel="noopener noreferrer" title="Voir les observations (DZA.005) sur iNaturalist">1 obs</a></td><td data-sort="secteurs qsm"><a class="badge-qsm" href="https://berzou-page-naturaliste-001.netlify.app/rapport_phytogeo_Caroxylon_dz.html" target="_blank" rel="noopener noreferrer">Secteurs QSM</a></td><td data-sort="caroxylon">Caroxylon</td><td data-sort=""></td><td class="col-statut" data-sort=""><span class="statut-empty">-</span></td><td data-sort="dzcl cl"><a href="https://www.inaturalist.org/listed_taxa/150347785" target="_blank" rel="noopener noreferrer">DZCL CL</a></td><td class="col-powo-extra hidden-col" data-sort="strict_same_rank">strict_same_rank</td><td class="col-powo-extra hidden-col" data-sort="accepted_direct">accepted_direct</td><td data-sort="caroxylon">Caroxylon</td><td class="col-powo-extra hidden-col" data-sort="genus">Genus</td><td class="col-powo-extra hidden-col" data-sort="powo 6802-1"><a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:6802-1" target="_blank" rel="noopener noreferrer">POWO 6802-1</a></td><td class="col-powo-extra hidden-col" data-sort=""></td><td class="col-statut" data-sort="native"><span class="badge-statut badge-native">native</span></td><td data-sort=""></td></tr></tbody>
+    </table>
+  </div>
+  <script>
+    (function() {
+      const searchGenre = document.getElementById("searchGenre");
+      const searchGlobal = document.getElementById("searchGlobal");
+      const filterRang = document.getElementById("filterRang");
+      const filterPresence = document.getElementById("filterPresence");
+      const sortMode = document.getElementById("sortMode");
+      const toggleOptTaxo = document.getElementById("toggleOptTaxo");
+      const togglePowoFull = document.getElementById("togglePowoFull");
+      const btnReset = document.getElementById("btnReset");
+      const compteur = document.getElementById("compteurLignes");
+      const tbody = document.querySelector("#tableTaxons tbody");
+      const rows = Array.from(tbody.querySelectorAll("tr"));
+      rows.forEach((tr, i) => { tr.dataset.csvIdx = String(i); });
+      const totalRows = rows.length;
+      function appliquerOptionsColonnes() {
+        const showOptTaxo = toggleOptTaxo.checked, showPowoFull = togglePowoFull.checked;
+        document.querySelectorAll(".col-opt-taxo").forEach(el => el.classList.toggle("hidden-col", !showOptTaxo));
+        const thD = document.querySelector('th[data-group="taxon_taxo_details"]');
+        if (thD) thD.classList.toggle("hidden-col", !showOptTaxo);
+        document.querySelectorAll(".col-powo-extra").forEach(el => el.classList.toggle("hidden-col", !showPowoFull));
+        const thP = document.querySelector('th[data-group="powo"]');
+        if (thP) thP.colSpan = showPowoFull ? 8 : 3;
+      }
+      function appliquerTriCourant() {
+        const mode = sortMode.value, cmp = (x, y) => x.localeCompare(y, "fr", { sensitivity: "base" });
+        if (mode === "csv") rows.sort((a, b) => (+a.dataset.csvIdx) - (+b.dataset.csvIdx));
+        else if (mode === "nom") rows.sort((a, b) => cmp(a.dataset.nom || "", b.dataset.nom || ""));
+        else rows.sort((a, b) =>
+          cmp(a.dataset.famille || "zzz", b.dataset.famille || "zzz")
+          || cmp(a.dataset.tribu || "zzz", b.dataset.tribu || "zzz")
+          || cmp(a.dataset.genre || "zzz", b.dataset.genre || "zzz")
+          || ((+a.dataset.blocOrdre) - (+b.dataset.blocOrdre))
+          || cmp(a.dataset.especeBase || "", b.dataset.especeBase || "")
+          || ((+a.dataset.rangOrdre) - (+b.dataset.rangOrdre))
+          || cmp(a.dataset.nom || "", b.dataset.nom || "")
+        );
+        rows.forEach(tr => tbody.appendChild(tr));
+      }
+      function appliquerFiltres() {
+        const qG = searchGenre.value.trim().toLowerCase(), qGl = searchGlobal.value.trim().toLowerCase(), rS = filterRang.value.trim().toLowerCase(), pS = filterPresence.value.trim().toLowerCase();
+        let vis = 0;
+        for (const tr of rows) {
+          let ok = true;
+          if (qG && !(tr.dataset.genre || "").includes(qG)) ok = false;
+          if (ok && qGl && !(tr.dataset.search || "").includes(qGl)) ok = false;
+          if (ok && rS && (tr.dataset.rang || "") !== rS) ok = false;
+          if (ok && pS === "algeria" && (!tr.dataset.algerie || ["non","false","0","absent"].includes(tr.dataset.algerie))) ok = false;
+          if (ok && pS === "endemic" && (!tr.dataset.endemic || ["non","false","0"].includes(tr.dataset.endemic))) ok = false;
+          tr.style.display = ok ? "" : "none";
+          if (ok) vis++;
+        }
+        compteur.textContent = `${vis} / ${totalRows} lignes affichées`;
+      }
+      [searchGenre, searchGlobal].forEach(el => el.addEventListener("input", appliquerFiltres));
+      [filterRang, filterPresence].forEach(el => el.addEventListener("change", appliquerFiltres));
+      sortMode.addEventListener("change", appliquerTriCourant);
+      toggleOptTaxo.addEventListener("change", appliquerOptionsColonnes);
+      togglePowoFull.addEventListener("change", appliquerOptionsColonnes);
+      btnReset.addEventListener("click", () => { searchGenre.value = ""; searchGlobal.value = ""; filterRang.value = ""; filterPresence.value = ""; sortMode.value = "taxo"; toggleOptTaxo.checked = false; togglePowoFull.checked = false; appliquerOptionsColonnes(); appliquerTriCourant(); appliquerFiltres(); });
+      appliquerOptionsColonnes(); appliquerTriCourant();
+    })();
+  </script>
+</body>
+</html>
