@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catalogue des plantes (Vasculaires) d'Algérie — Checklist par Parcs Nationaux &amp; Culturels</title>
+  <style>
+    :root { --bg:#f6f8f5; --card:#fff; --ink:#1b2a22; --muted:#586b60; --accent:#1f6f4a; --border:#dce5df; --hover:#f0f6f2; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { max-width:1120px; margin:0 auto; padding:24px 16px 48px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; }
+    .back-link { text-decoration:none; color:var(--accent); font-weight:600; background:var(--card); border:1px solid var(--border); padding:8px 14px; border-radius:8px; }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin-bottom:16px; }
+    input[type="search"], select { padding:8px 12px; border:1px solid var(--border); border-radius:8px; background:#fff; }
+    .table-wrap { background:var(--card); border:1px solid var(--border); border-radius:12px; overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { padding:12px 14px; border-bottom:1px solid var(--border); text-align:left; }
+    th { background:#eef4f0; font-size:0.85rem; color:var(--muted); }
+    tr:hover td { background:var(--hover); }
+    .badge { font-weight:700; padding:3px 8px; border-radius:6px; background:#e3efe8; color:var(--accent); white-space:nowrap; }
+    .meta { font-size:0.82rem; color:var(--muted); margin-top:2px; }
+    .btn { display:inline-block; text-decoration:none; font-size:0.86rem; font-weight:600; padding:6px 12px; border-radius:7px; border:1px solid var(--accent); white-space:nowrap; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-secondary { background:#fff; color:var(--accent); }
+    .ref-link { font-size:0.78rem; font-weight:700; color:var(--accent); text-decoration:none; vertical-align:super; margin-left:2px; }
+    .ref-link:hover { text-decoration:underline; }
+    .footnote { margin-top:16px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-size:0.88rem; color:var(--muted); line-height:1.5; }
+    .footnote ol { margin:0; padding-left:20px; }
+    .footnote li:target { background:#eef7f1; border-radius:6px; padding:4px 8px; }
+    .footnote a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="../index.html">← Retour à l'accueil du site</a>
+      <span style="color:var(--muted);font-size:0.88rem;">11 parcs nationaux &amp; culturels</span>
+    </div>
+    <h1>Catalogue des plantes (Vasculaires) d'Algérie — Checklist par Parcs Nationaux &amp; Culturels</h1>
+    <div class="controls">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;flex:1;">
+        <input id="q" type="search" placeholder="Rechercher (PID, nom, type…)" style="min-width:220px;flex:1;" />
+        <select id="typeFilter">
+          <option value="">Tous les types</option>
+          <option value="parc national">Parc National</option>
+          <option value="parc culturel">Parc Culturel</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>PID <a class="ref-link" href="#ref-pid" title="Source de l'identifiant PID">[1]</a></th>
+            <th>Parc</th>
+            <th>Sans casual</th>
+            <th>Avec casual</th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <tr data-type="parc national" data-search="101170 parc national de tlemcen parc national"><td><span class="badge">101170</span></td><td><div><strong>Parc national de Tlemcen</strong></div><div class="meta">Parc National • PID 101170 • 103 taxons</div></td><td><a target="_blank" rel="noopener" class="btn btn-primary" href="synthese_taxons_PARC_101170.html">Sans casual</a></td><td><a target="_blank" rel="noopener" class="btn btn-secondary" href="synthese_taxons_PARC_101170_avec_casual.html">Avec casual</a></td></tr>
+          <tr data-type="parc culturel" data-search="12352 parc culturel du tassili n'ajjer parc culturel"><td><span class="badge">12352</span></td><td><div><strong>Parc Culturel du Tassili N'Ajjer</strong></div><div class="meta">Parc Culturel • PID 12352 • 162 taxons</div></td><td><a target="_blank" rel="noopener" class="btn btn-primary" href="synthese_taxons_PARC_12352.html">Sans casual</a></td><td><a target="_blank" rel="noopener" class="btn btn-secondary" href="synthese_taxons_PARC_12352_avec_casual.html">Avec casual</a></td></tr>
+          <tr data-type="parc national" data-search="4118 parc national du djurdjura parc national"><td><span class="badge">4118</span></td><td><div><strong>Parc national du Djurdjura</strong></div><div class="meta">Parc National • PID 4118 • 942 taxons</div></td><td><a target="_blank" rel="noopener" class="btn btn-primary" href="synthese_taxons_PARC_4118.html">Sans casual</a></td><td><a target="_blank" rel="noopener" class="btn btn-secondary" href="synthese_taxons_PARC_4118_avec_casual.html">Avec casual</a></td></tr>
+          <tr data-type="parc national" data-search="555698159 parc national de babor-tababort parc national"><td><span class="badge">555698159</span></td><td><div><strong>Parc National de Babor-Tababort</strong></div><div class="meta">Parc National • PID 555698159 • 349 taxons</div></td><td><a target="_blank" rel="noopener" class="btn btn-primary" href="synthese_taxons_PARC_555698159.html">Sans casual</a></td><td><a target="_blank" rel="noopener" class="btn btn-secondary" href="synthese_taxons_PARC_555698159_avec_casual.html">Avec casual</a></td></tr>
+          <tr data-type="parc national" data-search="72354 parc national de djebel aissa parc national"><td><span class="badge">72354</span></td><td><div><strong>Parc National de Djebel Aissa</strong></div><div class="meta">Parc National • PID 72354 • 1 taxon</div></td><td><a target="_blank" rel="noopener" class="btn btn-primary" href="synthese_taxons_PARC_72354.html">Sans casual</a></td><td><a target="_blank" rel="noopener" class="btn btn-secondary" href="synthese_taxons_PARC_72354_avec_casual.html">Avec casual</a></td></tr>
+          <tr data-type="parc national" data-search="9739 parc national de theniet el had parc national"><td><span class="badge">9739</span></td><td><div><strong>Parc National de Theniet El Had</strong></div><div class="meta">Parc National • PID 9739 • 181 taxons</div></td><td><a target="_blank" rel="noopener" class="btn btn-primary" href="synthese_taxons_PARC_9739.html">Sans casual</a></td><td><a target="_blank" rel="noopener" class="btn btn-secondary" href="synthese_taxons_PARC_9739_avec_casual.html">Avec casual</a></td></tr>
+          <tr data-type="parc national" data-search="9740 parc national de chréa chrea parc national"><td><span class="badge">9740</span></td><td><div><strong>Parc National de Chréa</strong></div><div class="meta">Parc National • PID 9740 • 311 taxons</div></td><td><a target="_blank" rel="noopener" class="btn btn-primary" href="synthese_taxons_PARC_9740.html">Sans casual</a></td><td><a target="_blank" rel="noopener" class="btn btn-secondary" href="synthese_taxons_PARC_9740_avec_casual.html">Avec casual</a></td></tr>
+          <tr data-type="parc national" data-search="9741 parc national d'el kala parc national"><td><span class="badge">9741</span></td><td><div><strong>Parc National d'El Kala</strong></div><div class="meta">Parc National • PID 9741 • 489 taxons</div></td><td><a target="_blank" rel="noopener" class="btn btn-primary" href="synthese_taxons_PARC_9741.html">Sans casual</a></td><td><a target="_blank" rel="noopener" class="btn btn-secondary" href="synthese_taxons_PARC_9741_avec_casual.html">Avec casual</a></td></tr>
+          <tr data-type="parc national" data-search="9742 parc national de belezma parc national"><td><span class="badge">9742</span></td><td><div><strong>Parc National de Belezma</strong></div><div class="meta">Parc National • PID 9742 • 412 taxons</div></td><td><a target="_blank" rel="noopener" class="btn btn-primary" href="synthese_taxons_PARC_9742.html">Sans casual</a></td><td><a target="_blank" rel="noopener" class="btn btn-secondary" href="synthese_taxons_PARC_9742_avec_casual.html">Avec casual</a></td></tr>
+          <tr data-type="parc national" data-search="9743 parc national de taza parc national"><td><span class="badge">9743</span></td><td><div><strong>Parc National de Taza</strong></div><div class="meta">Parc National • PID 9743 • 263 taxons</div></td><td><a target="_blank" rel="noopener" class="btn btn-primary" href="synthese_taxons_PARC_9743.html">Sans casual</a></td><td><a target="_blank" rel="noopener" class="btn btn-secondary" href="synthese_taxons_PARC_9743_avec_casual.html">Avec casual</a></td></tr>
+          <tr data-type="parc national" data-search="9747 parc national de gouraya parc national"><td><span class="badge">9747</span></td><td><div><strong>Parc national de Gouraya</strong></div><div class="meta">Parc National • PID 9747 • 719 taxons</div></td><td><a target="_blank" rel="noopener" class="btn btn-primary" href="synthese_taxons_PARC_9747.html">Sans casual</a></td><td><a target="_blank" rel="noopener" class="btn btn-secondary" href="synthese_taxons_PARC_9747_avec_casual.html">Avec casual</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <footer class="footnote">
+      <ol>
+        <li id="ref-pid">
+          Les identifiants <strong>PID</strong> (clé de jointure <code>SITE_PID</code> issue de la table de référence des aires protégées de l'Algérie, <code>DZ_ZONES_PROTEGEES.csv</code> / extraction <code>WDPA_WDOECM_Dec2026_Public_DZA_csv.csv</code>, téléchargée le 30 décembre 2026) proviennent de <strong>Protected Planet</strong> (WDPCA). Citation obligatoire : UNEP-WCMC and IUCN (2026), <em>Protected Planet: The World Database on Protected and Conserved Areas (WDPCA)</em> [Online], December 2026, Cambridge, UK: UNEP-WCMC and IUCN. Available at: <a href="https://www.protectedplanet.net/en/country/DZA" target="_blank" rel="noopener noreferrer">www.protectedplanet.net</a> (usage non commercial uniquement ; les enrichissements et jointures sont propres à ce catalogue).
+        </li>
+      </ol>
+    </footer>
+  </div>
+  <script>
+    const qInput = document.getElementById('q');
+    const typeSelect = document.getElementById('typeFilter');
+    const rows = Array.from(document.querySelectorAll('#tbody tr'));
+    function applyFilters() {
+      const q = qInput.value.trim().toLowerCase();
+      const t = typeSelect.value.trim().toLowerCase();
+      for (const tr of rows) {
+        tr.style.display = ((!t || tr.dataset.type === t) && (!q || tr.dataset.search.includes(q))) ? '' : 'none';
+      }
+    }
+    qInput.addEventListener('input', applyFilters);
+    typeSelect.addEventListener('change', applyFilters);
+  </script>
+</body>
+</html>
